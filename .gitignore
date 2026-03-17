@@ -1,0 +1,9 @@
+data/
+.tmp_cli_test/
+.tmp_live/
+.tmp_arch/
+node_modules/
+.env
+evals/results/
+.tmp_live/
+.tmp_eval/

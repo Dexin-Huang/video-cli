@@ -1,0 +1,1222 @@
+{
+  "topK": 5,
+  "passed": 24,
+  "failed": 0,
+  "total": 24,
+  "score": 1,
+  "results": [
+    {
+      "id": "custom-01-ocr-exact-001",
+      "videoId": "custom-01",
+      "family": "ocr_exact",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "ocr",
+        "transcriptQuery": "tiebreakers",
+        "ocrQuery": "tiebreakers",
+        "spanMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": {
+            "atSec": 165.24,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "ocr",
+            "atSec": 165.24,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\0myei1ht-4u-426a2b963e\\watchpoints\\watchpoint-165_240.jpg",
+            "text": "TIEBREAKERS\n3 OR MORE TEAMS\nBETWEEN TEAMS THAT ARE TIED...\nRANKED BY LOWEST QUOTIENT OF\nFEWEST RUNS ALLOWED DIVIDED BY\nNUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY LOWEST QUOTIENT OF\nFEWEST EARNED RUNS ALLOWED\nDIVIDED BY NUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY HIGHEST BATTING AVG IN GMS\n\n※9回で\n勝敗が\n決した場合\n後攻 豪州\n点 0 1 2 3 4 5 6 7 8 9 10 11 12\n0 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n1 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n2 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n3 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n4 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n5 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n6 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n7 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n8 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n9 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n10 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n11 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n12 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n先攻 韓国\n豪州の自責点次第\n韓国 台湾"
+          }
+        },
+        "transcriptMatches": [],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 165.24,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\0myei1ht-4u-426a2b963e\\watchpoints\\watchpoint-165_240.jpg",
+            "text": "TIEBREAKERS\n3 OR MORE TEAMS\nBETWEEN TEAMS THAT ARE TIED...\nRANKED BY LOWEST QUOTIENT OF\nFEWEST RUNS ALLOWED DIVIDED BY\nNUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY LOWEST QUOTIENT OF\nFEWEST EARNED RUNS ALLOWED\nDIVIDED BY NUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY HIGHEST BATTING AVG IN GMS\n\n※9回で\n勝敗が\n決した場合\n後攻 豪州\n点 0 1 2 3 4 5 6 7 8 9 10 11 12\n0 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n1 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n2 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n3 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n4 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n5 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n6 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n7 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n8 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n9 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n10 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n11 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n12 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n先攻 韓国\n豪州の自責点次第\n韓国 台湾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-01-event-localization-001",
+      "videoId": "custom-01",
+      "family": "event_localization",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "defensive outs",
+        "ocrQuery": "defensive outs",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 42.655,
+            "endSec": 73.925,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 42.655,
+            "endSec": 73.925,
+            "speaker": 0,
+            "text": "So for that and for some other reasons, MLB changed the rules to something much more complicated. So it goes like this. The first tiebreaker is whoever won more head to head matchups versus the other tied teams, then that team moves on. But that doesn't apply here because if Korea wins, then every team would have beaten each other, so this one won't break the tie. Now we move down to tiebreaker number two, which basically comes down to an equation. So it goes like this. You take your runs allowed and you divide that by the number of defensive outs recorded."
+          }
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": [],
+          "actual": {
+            "source": "ocr",
+            "atSec": 165.24,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\0myei1ht-4u-426a2b963e\\watchpoints\\watchpoint-165_240.jpg",
+            "text": "TIEBREAKERS\n3 OR MORE TEAMS\nBETWEEN TEAMS THAT ARE TIED...\nRANKED BY LOWEST QUOTIENT OF\nFEWEST RUNS ALLOWED DIVIDED BY\nNUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY LOWEST QUOTIENT OF\nFEWEST EARNED RUNS ALLOWED\nDIVIDED BY NUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY HIGHEST BATTING AVG IN GMS\n\n※9回で\n勝敗が\n決した場合\n後攻 豪州\n点 0 1 2 3 4 5 6 7 8 9 10 11 12\n0 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n1 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n2 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n3 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n4 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n5 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n6 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n7 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n8 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n9 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n10 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n11 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n12 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n先攻 韓国\n豪州の自責点次第\n韓国 台湾"
+          }
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 42.655,
+            "endSec": 73.925,
+            "speaker": 0,
+            "text": "So for that and for some other reasons, MLB changed the rules to something much more complicated. So it goes like this. The first tiebreaker is whoever won more head to head matchups versus the other tied teams, then that team moves on. But that doesn't apply here because if Korea wins, then every team would have beaten each other, so this one won't break the tie. Now we move down to tiebreaker number two, which basically comes down to an equation. So it goes like this. You take your runs allowed and you divide that by the number of defensive outs recorded."
+          }
+        ],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 165.24,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\0myei1ht-4u-426a2b963e\\watchpoints\\watchpoint-165_240.jpg",
+            "text": "TIEBREAKERS\n3 OR MORE TEAMS\nBETWEEN TEAMS THAT ARE TIED...\nRANKED BY LOWEST QUOTIENT OF\nFEWEST RUNS ALLOWED DIVIDED BY\nNUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY LOWEST QUOTIENT OF\nFEWEST EARNED RUNS ALLOWED\nDIVIDED BY NUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY HIGHEST BATTING AVG IN GMS\n\n※9回で\n勝敗が\n決した場合\n後攻 豪州\n点 0 1 2 3 4 5 6 7 8 9 10 11 12\n0 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n1 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n2 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n3 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n4 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n5 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n6 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n7 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n8 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n9 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n10 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n11 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n12 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n先攻 韓国\n豪州の自責点次第\n韓国 台湾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-01-before-after-context-001",
+      "videoId": "custom-01",
+      "family": "before_after_context",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "clip",
+        "transcriptQuery": "chart here",
+        "ocrQuery": "show what happens right before the chart walkthrough begins",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 153.96,
+            "endSec": 163.665,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 153.96,
+            "endSec": 162.84,
+            "speaker": 0,
+            "text": "They are certainly in the driver's seat even if they lose. But as Korea starts to score runs, then it gets really complicated, and that's why we have this chart here, which is"
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 153.96,
+            "endSec": 162.84,
+            "speaker": 0,
+            "text": "They are certainly in the driver's seat even if they lose. But as Korea starts to score runs, then it gets really complicated, and that's why we have this chart here, which is"
+          },
+          {
+            "source": "transcript",
+            "startSec": 373.28,
+            "endSec": 390.26,
+            "speaker": 0,
+            "text": "But Australia still has a chance here in the bottom of the ninth, And this is where it gets really weird. So what happens if it's a seven to three game? Well, as we can see on the chart here, this is a weird scenario. It's something called a TA. What is that? Well, that would mean that there would be a tie between Taiwan and Australia,"
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "custom-01-mixed-grounding-001",
+      "videoId": "custom-01",
+      "family": "mixed_grounding",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "mixed",
+        "transcriptQuery": "chart",
+        "ocrQuery": "tiebreakers",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 163.665,
+            "endSec": 187.86,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 153.96,
+            "endSec": 162.84,
+            "speaker": 0,
+            "text": "They are certainly in the driver's seat even if they lose. But as Korea starts to score runs, then it gets really complicated, and that's why we have this chart here, which is"
+          }
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": {
+            "atSec": 165.24,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "ocr",
+            "atSec": 165.24,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\0myei1ht-4u-426a2b963e\\watchpoints\\watchpoint-165_240.jpg",
+            "text": "TIEBREAKERS\n3 OR MORE TEAMS\nBETWEEN TEAMS THAT ARE TIED...\nRANKED BY LOWEST QUOTIENT OF\nFEWEST RUNS ALLOWED DIVIDED BY\nNUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY LOWEST QUOTIENT OF\nFEWEST EARNED RUNS ALLOWED\nDIVIDED BY NUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY HIGHEST BATTING AVG IN GMS\n\n※9回で\n勝敗が\n決した場合\n後攻 豪州\n点 0 1 2 3 4 5 6 7 8 9 10 11 12\n0 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n1 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n2 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n3 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n4 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n5 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n6 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n7 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n8 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n9 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n10 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n11 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n12 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n先攻 韓国\n豪州の自責点次第\n韓国 台湾"
+          }
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 153.96,
+            "endSec": 162.84,
+            "speaker": 0,
+            "text": "They are certainly in the driver's seat even if they lose. But as Korea starts to score runs, then it gets really complicated, and that's why we have this chart here, which is"
+          },
+          {
+            "source": "transcript",
+            "startSec": 163.665,
+            "endSec": 187.86,
+            "speaker": 0,
+            "text": "which is just crazy to look at. And we can see that a fan actually brought this chart to the game and the broadcast kept referring to it because it was so complicated. But let's very quickly understand the chart because it's actually not that crazy to understand. So as you can see on this whole right side, if Australia wins, they move on. That's very simple. The whole right side is that. We're very interested in the left side here, which is if Korea wins. As we can see, if it's a low scoring game, Australia will still advance."
+          },
+          {
+            "source": "transcript",
+            "startSec": 188.02,
+            "endSec": 241.41,
+            "speaker": 0,
+            "text": "So let's say the game ends four to two Korea. Assuming this just goes nine innings and doesn't go to extras, we can see that Australia would clearly advance here. They have the lowest score. What Korea needs is they need to win by at least five while not allowing more than two. So let's say they win six to one. As we can see here, Korea would then have the lowest quotient, so they move on. So six one would be great for Korea. But let's just give Australia one more run-in that scenario and it's six to two, then it would be Australia who advances. As we can see, then they would have the lowest quotient. And then if it's a high scoring game, that's awesome for Taiwan. So let's say it's a nine three game. As we can see now, it's Taiwan who would be the lowest. So that's basically what it means over here on that left side. Australia just needs to win this game or lose by four or less, and then Korea needs to win by at least five, but not give up more than two. Okay. So you got all that. We'll have to follow this chart as the game goes along because things are gonna start off"
+          },
+          {
+            "source": "transcript",
+            "startSec": 240.16,
+            "endSec": 298.12,
+            "speaker": 0,
+            "text": "Really interesting. The Koreans are gonna get off to an awesome start. Poe Young Moon is gonna drive in four runs in the first five innings, and just like that, the score is five to nothing Korea. And as we can see with the chart, if the score would hold, Korea would move on to the next round. But then in the fifth inning, Australia's Robbie Glen Denning is gonna blast this home run, and so now it's a five one game. And as we can see, even though Australia's losing, they are now in position to advance. But Korea's gonna take that right back in the sixth inning. Kim is gonna hit this RBI single. It's a six one game, and now it's Korea who's back in front. It's absolutely the most chaotic situation you could hope for. So now we're gonna fast forward to the eighth inning. It's the same score. Korea is still in position. But if Australia just scores one more run, then they are in the driver's seat. And it's gonna start off very good. Perkins is gonna lead off with this walk, and then Kennelly is gonna lay down a great sacrifice bunt here to move up the runner, and that brings up top of the lineup with arguably their best hitter, Travis Bazana."
+          },
+          {
+            "source": "transcript",
+            "startSec": 373.28,
+            "endSec": 390.26,
+            "speaker": 0,
+            "text": "But Australia still has a chance here in the bottom of the ninth, And this is where it gets really weird. So what happens if it's a seven to three game? Well, as we can see on the chart here, this is a weird scenario. It's something called a TA. What is that? Well, that would mean that there would be a tie between Taiwan and Australia,"
+          }
+        ],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 165.24,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\0myei1ht-4u-426a2b963e\\watchpoints\\watchpoint-165_240.jpg",
+            "text": "TIEBREAKERS\n3 OR MORE TEAMS\nBETWEEN TEAMS THAT ARE TIED...\nRANKED BY LOWEST QUOTIENT OF\nFEWEST RUNS ALLOWED DIVIDED BY\nNUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY LOWEST QUOTIENT OF\nFEWEST EARNED RUNS ALLOWED\nDIVIDED BY NUMBER OF DEFENSIVE OUTS\nIF STILL TIED\nRANKED BY HIGHEST BATTING AVG IN GMS\n\n※9回で\n勝敗が\n決した場合\n後攻 豪州\n点 0 1 2 3 4 5 6 7 8 9 10 11 12\n0 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n1 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n2 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n3 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n4 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n5 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n6 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n7 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n8 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n9 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n10 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n11 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n12 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪 豪\n先攻 韓国\n豪州の自責点次第\n韓国 台湾"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-02-ocr-exact-001",
+      "videoId": "custom-02",
+      "family": "ocr_exact",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "ocr",
+        "transcriptQuery": "node layers",
+        "ocrQuery": "node layers",
+        "spanMatch": {
+          "pass": true,
+          "expected": [],
+          "actual": {
+            "source": "transcript",
+            "startSec": 0,
+            "endSec": 120,
+            "text": "Here are five things to know about neural networks in in under five minutes. Number one, neural networks are composed of node layers. There is an input node layer. There is a hidden layer, and there is an output layer. And these neural networks reflect the behavior of the human brain, allowing computer programs to recognize patterns and solve common problems in the fields of AI and deep learning. In fact, we should be describing this as an artificial neural network or an ANN to distinguish it from the very unartificial neural network that's operating in our heads. Now think of each node or artificial neuron as its own linear regression model. That's that's number two. Linear regression is a mathematical model that's used to predict future events. The weights of the connections between the nodes determines how much influence each input has on the output. So each node is composed of input data, weights, a bias or a threshold, and then an output. Now data is passed from one layer in the neural network to the next in what is known as a feed forward network. Number three, to illustrate this, let's consider what a single node in our neural network might look like to decide, should we go surfing? The decision to go or not is our predicted outcome or known as our y hat. Let's assume there are three factors influencing our decision. The wave's good. One for yes or zero for no. The waves are pumping, so x one equals one on the yes. Is the lineup empty? Well, unfortunately not, so that gets a zero. And then let's consider, is it shark free out there? That's x three. And, yeah, no shark attacks have been reported. Now to each decision, we assign a weight based on its import"
+          }
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": {
+            "atSec": 27.102,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "ocr",
+            "atSec": 27.102,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-27_102.jpg",
+            "text": "IBM Cloud\n\n(1) COMPOSED OF\nNODE LAYERS\n\nINPUT\nHIDDEN\nOUTPUT"
+          }
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 0,
+            "endSec": 120,
+            "text": "Here are five things to know about neural networks in in under five minutes. Number one, neural networks are composed of node layers. There is an input node layer. There is a hidden layer, and there is an output layer. And these neural networks reflect the behavior of the human brain, allowing computer programs to recognize patterns and solve common problems in the fields of AI and deep learning. In fact, we should be describing this as an artificial neural network or an ANN to distinguish it from the very unartificial neural network that's operating in our heads. Now think of each node or artificial neuron as its own linear regression model. That's that's number two. Linear regression is a mathematical model that's used to predict future events. The weights of the connections between the nodes determines how much influence each input has on the output. So each node is composed of input data, weights, a bias or a threshold, and then an output. Now data is passed from one layer in the neural network to the next in what is known as a feed forward network. Number three, to illustrate this, let's consider what a single node in our neural network might look like to decide, should we go surfing? The decision to go or not is our predicted outcome or known as our y hat. Let's assume there are three factors influencing our decision. The wave's good. One for yes or zero for no. The waves are pumping, so x one equals one on the yes. Is the lineup empty? Well, unfortunately not, so that gets a zero. And then let's consider, is it shark free out there? That's x three. And, yeah, no shark attacks have been reported. Now to each decision, we assign a weight based on its import"
+          }
+        ],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 27.102,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-27_102.jpg",
+            "text": "IBM Cloud\n\n(1) COMPOSED OF\nNODE LAYERS\n\nINPUT\nHIDDEN\nOUTPUT"
+          },
+          {
+            "source": "ocr",
+            "atSec": 54.205,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-54_205.jpg",
+            "text": "IBM Cloud\n\n1 COMPOSED OF\nNODE LAYERS\n\n2 USE A LINEAR\nREGRESSION MODEL\n\nINPUT\nHIDDEN\nOUTPUT\nANN"
+          },
+          {
+            "source": "ocr",
+            "atSec": 81.307,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-81_307.jpg",
+            "text": "IBM Cloud\n\n1) COMPOSED OF\nNODE LAYERS\n\n2) USE A LINEAR\nREGRESSION MODEL\n\n3) DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n\nINPUT\nHIDDEN\nOUTPUT\nANN"
+          },
+          {
+            "source": "ocr",
+            "atSec": 108.409,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-108_409.jpg",
+            "text": "IBM Cloud\n\n1) COMPOSED OF\nNODE LAYERS\n\n2) USE A LINEAR\nREGRESSION MODEL\n\n3) DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n\ny hat =\nx1 = 1  x2 = 0\n\nINPUT\nHIDDEN\nOUTPUT\n\nANN"
+          },
+          {
+            "source": "ocr",
+            "atSec": 135.512,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-135_512.jpg",
+            "text": "IBM Cloud\n\n(1) COMPOSED OF\nNODE LAYERS\n\n(2) USE A LINEAR\nREGRESSION MODEL\n\n(3) DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n\nyhat=\nX1=1 X2=0 X3=1\nw1=5 w2=2\n\nINPUT\nHIDDEN\nOUTPUT\n\nANN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-02-transcript-paraphrase-001",
+      "videoId": "custom-02",
+      "family": "transcript_paraphrase",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "five things to know",
+        "ocrQuery": "five things to know",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 0.4,
+            "endSec": 5.12,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 0.4,
+            "endSec": 5.12,
+            "speaker": 0,
+            "text": "Here are five things to know about neural networks in in under five minutes."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 0.4,
+            "endSec": 5.12,
+            "speaker": 0,
+            "text": "Here are five things to know about neural networks in in under five minutes."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "custom-02-event-localization-001",
+      "videoId": "custom-02",
+      "family": "event_localization",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "training data",
+        "ocrQuery": "training data",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 176.91,
+            "endSec": 192.715,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 176.91,
+            "endSec": 192.715,
+            "speaker": 0,
+            "text": "Well, yes. But but but number four, neural networks rely on training data to learn and improve the accuracy over time. We leverage supervised learning on labeled datasets train the algorithm. As we train the model, we want to evaluate its accuracy"
+          }
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": [],
+          "actual": {
+            "source": "ocr",
+            "atSec": 189.716,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-189_716.jpg",
+            "text": "IBM Cloud\n1 COMPOSED OF\nNODE LAYERS\n2 USE A LINEAR\nREGRESSION MODEL\n3 DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n4 RELY ON\nTRAINING DATA\n\nyhat= (1*5) + (0*2) + (1*4)-3=6\nx1=1 x2=0 x3=1\nw1=5 w2=2 w3=4\n\nINPUT\nHIDDEN\nOUTPUT\nANN"
+          }
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 176.91,
+            "endSec": 192.715,
+            "speaker": 0,
+            "text": "Well, yes. But but but number four, neural networks rely on training data to learn and improve the accuracy over time. We leverage supervised learning on labeled datasets train the algorithm. As we train the model, we want to evaluate its accuracy"
+          },
+          {
+            "source": "transcript",
+            "startSec": 197.995,
+            "endSec": 211.47,
+            "speaker": 0,
+            "text": "Ultimately, the goal is to minimize our cost function to ensure the correctness fit for any given observation, and that happens as the model adjusts its weights and biases to fit the training dataset through what's known as gradient descent,"
+          }
+        ],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 189.716,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-189_716.jpg",
+            "text": "IBM Cloud\n1 COMPOSED OF\nNODE LAYERS\n2 USE A LINEAR\nREGRESSION MODEL\n3 DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n4 RELY ON\nTRAINING DATA\n\nyhat= (1*5) + (0*2) + (1*4)-3=6\nx1=1 x2=0 x3=1\nw1=5 w2=2 w3=4\n\nINPUT\nHIDDEN\nOUTPUT\nANN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-02-mixed-grounding-001",
+      "videoId": "custom-02",
+      "family": "mixed_grounding",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "mixed",
+        "transcriptQuery": "linear regression",
+        "ocrQuery": "regression model",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 45.985,
+            "endSec": 55.57,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 45.985,
+            "endSec": 55.57,
+            "speaker": 0,
+            "text": "or artificial neuron as its own linear regression model. That's that's number two. Linear regression is a mathematical model that's used to predict future events."
+          }
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": {
+            "atSec": 54.205,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "ocr",
+            "atSec": 54.205,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-54_205.jpg",
+            "text": "IBM Cloud\n\n1 COMPOSED OF\nNODE LAYERS\n\n2 USE A LINEAR\nREGRESSION MODEL\n\nINPUT\nHIDDEN\nOUTPUT\nANN"
+          }
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 45.985,
+            "endSec": 55.57,
+            "speaker": 0,
+            "text": "or artificial neuron as its own linear regression model. That's that's number two. Linear regression is a mathematical model that's used to predict future events."
+          }
+        ],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 54.205,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-54_205.jpg",
+            "text": "IBM Cloud\n\n1 COMPOSED OF\nNODE LAYERS\n\n2 USE A LINEAR\nREGRESSION MODEL\n\nINPUT\nHIDDEN\nOUTPUT\nANN"
+          },
+          {
+            "source": "ocr",
+            "atSec": 81.307,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-81_307.jpg",
+            "text": "IBM Cloud\n\n1) COMPOSED OF\nNODE LAYERS\n\n2) USE A LINEAR\nREGRESSION MODEL\n\n3) DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n\nINPUT\nHIDDEN\nOUTPUT\nANN"
+          },
+          {
+            "source": "ocr",
+            "atSec": 108.409,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-108_409.jpg",
+            "text": "IBM Cloud\n\n1) COMPOSED OF\nNODE LAYERS\n\n2) USE A LINEAR\nREGRESSION MODEL\n\n3) DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n\ny hat =\nx1 = 1  x2 = 0\n\nINPUT\nHIDDEN\nOUTPUT\n\nANN"
+          },
+          {
+            "source": "ocr",
+            "atSec": 135.512,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-135_512.jpg",
+            "text": "IBM Cloud\n\n(1) COMPOSED OF\nNODE LAYERS\n\n(2) USE A LINEAR\nREGRESSION MODEL\n\n(3) DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n\nyhat=\nX1=1 X2=0 X3=1\nw1=5 w2=2\n\nINPUT\nHIDDEN\nOUTPUT\n\nANN"
+          },
+          {
+            "source": "ocr",
+            "atSec": 162.614,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\jmmw0f0biz0-be1c0abca8\\watchpoints\\watchpoint-162_614.jpg",
+            "text": "IBM Cloud\n\n1 COMPOSED OF\nNODE LAYERS\n\n2 USE A LINEAR\nREGRESSION MODEL\n\n3 DATA IS PASSED\nBETWEEN NODES\nFEED FORWARD\n\nyhat= (1*5) + (0*2) + (1*4) = 9\nx1=1 x2=0 x3=1\nw1=5 w2=2 w3=4\n\nINPUT\nHIDDEN\nOUTPUT\n\nANN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-03-ocr-exact-001",
+      "videoId": "custom-03",
+      "family": "ocr_exact",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "ocr",
+        "transcriptQuery": "Repeat Grid",
+        "ocrQuery": "Repeat Grid",
+        "spanMatch": {
+          "pass": true,
+          "expected": [],
+          "actual": {
+            "source": "transcript",
+            "startSec": 60.79,
+            "endSec": 80.165,
+            "speaker": 0,
+            "text": "And to create a new file, you can use some presets that allow you to do some app design for mobile phones. You can also do website design or any design that has a screen component on it. Here you can use powerful tools simple but very powerful tools like the repeat grid tool that allows you to drag images"
+          }
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": {
+            "atSec": 89.792,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "ocr",
+            "atSec": 89.792,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-89_792.jpg",
+            "text": "Design\nPrototype\n5-minute-demo — Edited\n105%\nMedhy Bohneur\n6 Nov\nThe battles that count aren't the\nones for gold medals. The struggles\nwithin yourself - the invisible battles\n125\nFOLLOWERS\n150\nFOLLOWING\n321\nLIKES\nRepeat Grid\nW 340.33\nX 20\nH 16\nY 15\nFixed Position\nAPPEARANCE\nOpacity 100%\nFill\nBorder\nSize 0 Gap 0\nCategories\n9:41\nCategories\nCars\nSubtitle\nBoats\nSubtitle\nTerms\nTerms\nArticle 1\nWho May Use the Services\nWhen one door of happiness closes, another opens,\nbut often we look so long at the closed door that we do\nnot see the one that has been opened for us.\n• Step 1: You may use the Services only if you agree\nto form a binding contract with us and are not a\nperson barred from receiving services under the\nlaws of the applicable jurisdiction.\n• Step 2: Our Privacy Policy describes how we"
+          }
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 60.79,
+            "endSec": 80.165,
+            "speaker": 0,
+            "text": "And to create a new file, you can use some presets that allow you to do some app design for mobile phones. You can also do website design or any design that has a screen component on it. Here you can use powerful tools simple but very powerful tools like the repeat grid tool that allows you to drag images"
+          }
+        ],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 12.542,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-12_542.jpg",
+            "text": "Design Prototype iterative-design-final — Edited 47.3%\nPresentation - 01 - What's XD? Presentation\nWhat's XD? #AdobeXD @demianborba\nAdobe XD is a brand new tool from Adobe Creative Cloud, designed to help\npeople communicate and iterate on designs or prototypes, fast.\nWindows 10 iOS android\nRepeat Grid\nW 1920 X -21576\nH 1080 Y -4912\nSCROLLING\nVertical\nViewport Height 1080\nAPPEARANCE\nGRID"
+          },
+          {
+            "source": "ocr",
+            "atSec": 89.792,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-89_792.jpg",
+            "text": "Design\nPrototype\n5-minute-demo — Edited\n105%\nMedhy Bohneur\n6 Nov\nThe battles that count aren't the\nones for gold medals. The struggles\nwithin yourself - the invisible battles\n125\nFOLLOWERS\n150\nFOLLOWING\n321\nLIKES\nRepeat Grid\nW 340.33\nX 20\nH 16\nY 15\nFixed Position\nAPPEARANCE\nOpacity 100%\nFill\nBorder\nSize 0 Gap 0\nCategories\n9:41\nCategories\nCars\nSubtitle\nBoats\nSubtitle\nTerms\nTerms\nArticle 1\nWho May Use the Services\nWhen one door of happiness closes, another opens,\nbut often we look so long at the closed door that we do\nnot see the one that has been opened for us.\n• Step 1: You may use the Services only if you agree\nto form a binding contract with us and are not a\nperson barred from receiving services under the\nlaws of the applicable jurisdiction.\n• Step 2: Our Privacy Policy describes how we"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-03-visual-state-001",
+      "videoId": "custom-03",
+      "family": "visual_state",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "frame",
+        "transcriptQuery": "Navigo",
+        "ocrQuery": "Navigo",
+        "spanMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": {
+            "atSec": 178.958,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "ocr",
+            "atSec": 178.958,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-178_958.jpg",
+            "text": "Design Prototype 5-minute-demo — Edited 35.1%\nSplash Sign Up Welcome Get started Discover On Trip Posts Timeline\nWelcome to Navigo\nSign In\nSign Up\nWelcome\nGet started\nDiscover\nOn Trip\nPosts\nTimeline\nSign In\nKeyboard\nNearby\nSearch Results\nSushi Place\nCall Taxi\nProfile - 1\nProfile - 2\nJony Bego\nSushi Place\nTrips Public Transport Search Results - 1 Driving Submit Rating Stats"
+          }
+        },
+        "transcriptMatches": [],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 130.708,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-130_708.jpg",
+            "text": "= 5-minute-demo - Edited\n77.1%\nFile Home Share View Manage\nThis PC > Downloads\nDownloads\nDocuments\nPictures\napp-categories\nDemo\nsketch-file\nVideos\nCreative Cloud Files\nDropbox\nOneDrive\nThis PC\n10 items 1 item selected 1,11 MB\nPictures\nVideos\nAdobe\nPhotoshop\ndesign toolkit for\nUWP apps v170S\nIMG_0686\nNavigo-UI-kit-fin\nal\ne\nGet started\nIf you're offered a seat on a rocket ship,\ndon't ask what seat just get on.\nBACK\nNEXT\nOn Trip\nPlay music\nWild west\nRobin Stark\nNews\nBernard Nolan\nYou can't tell if you don't climb\nthere's no joy in being your\nwhole life another person.\nSurfing\nIf you're offered a seat on a rocket ship, don't\nask what seat just get on.\nCONTINUE"
+          },
+          {
+            "source": "ocr",
+            "atSec": 151.708,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-151_708.jpg",
+            "text": "Design Prototype\n5-minute-demo — Edited\n59.3%\nSplash\n9:41\nWelcome to\nNavigo\nThe best way to navigate your world and discover new\nplaces. Let's get started.\nSIGN IN\nSIGN UP\nSign Up\n9:41\nSIGN IN\nSIGN UP\nName\nEmail\nPassword\nSIGN UP\nWelcome\n9:41\nWelcome\nIf you're offered a seat on a rocket ship, don't ask what\nseat! Just get on.\nNEXT\nGet started\n9:41\nGet s\nBACK\nSign In\n9:41\nSIGN IN\nSIGN UP\nEmail\nKeyboard\n9:41\nHello\nHello\nNearby\n9:41\nWhere to?\nSearch Results\n9:41\n←\nT\n(Repeated)\nAPPEARANCE\nOpacity\n0%"
+          },
+          {
+            "source": "ocr",
+            "atSec": 178.958,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-178_958.jpg",
+            "text": "Design Prototype 5-minute-demo — Edited 35.1%\nSplash Sign Up Welcome Get started Discover On Trip Posts Timeline\nWelcome to Navigo\nSign In\nSign Up\nWelcome\nGet started\nDiscover\nOn Trip\nPosts\nTimeline\nSign In\nKeyboard\nNearby\nSearch Results\nSushi Place\nCall Taxi\nProfile - 1\nProfile - 2\nJony Bego\nSushi Place\nTrips Public Transport Search Results - 1 Driving Submit Rating Stats"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-03-before-after-context-001",
+      "videoId": "custom-03",
+      "family": "before_after_context",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "clip",
+        "transcriptQuery": "publish design spec",
+        "ocrQuery": "find the publish design spec developer handoff step so we can inspect the lead-in",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 251.04,
+            "endSec": 261.375,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 251.04,
+            "endSec": 261.375,
+            "speaker": 0,
+            "text": "All you got to do is again go to share then publish design spec and then any developer that has access to this link will be able to see measurements colors"
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 251.04,
+            "endSec": 261.375,
+            "speaker": 0,
+            "text": "All you got to do is again go to share then publish design spec and then any developer that has access to this link will be able to see measurements colors"
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "custom-03-mixed-grounding-001",
+      "videoId": "custom-03",
+      "family": "mixed_grounding",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "mixed",
+        "transcriptQuery": "Windows in under five minutes",
+        "ocrQuery": "What's XD",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 0.64,
+            "endSec": 20.315,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 0.64,
+            "endSec": 20.315,
+            "speaker": 0,
+            "text": "Hi there. My name is Damian Borba and I work on the strategic development team for XD at Adobe. And today I'll show you how to use XD on Windows in under five minutes. So let's get started. XD is a brand new tool from Adobe that allows UX designers to design low fidelity, high fidelity designs,"
+          }
+        },
+        "frameMatch": {
+          "pass": true,
+          "expected": {
+            "atSec": 12.542,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "ocr",
+            "atSec": 12.542,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-12_542.jpg",
+            "text": "Design Prototype iterative-design-final — Edited 47.3%\nPresentation - 01 - What's XD? Presentation\nWhat's XD? #AdobeXD @demianborba\nAdobe XD is a brand new tool from Adobe Creative Cloud, designed to help\npeople communicate and iterate on designs or prototypes, fast.\nWindows 10 iOS android\nRepeat Grid\nW 1920 X -21576\nH 1080 Y -4912\nSCROLLING\nVertical\nViewport Height 1080\nAPPEARANCE\nGRID"
+          }
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 0.64,
+            "endSec": 20.315,
+            "speaker": 0,
+            "text": "Hi there. My name is Damian Borba and I work on the strategic development team for XD at Adobe. And today I'll show you how to use XD on Windows in under five minutes. So let's get started. XD is a brand new tool from Adobe that allows UX designers to design low fidelity, high fidelity designs,"
+          }
+        ],
+        "ocrMatches": [
+          {
+            "source": "ocr",
+            "atSec": 12.542,
+            "framePath": "D:\\Projects\\video-cli\\data\\videos\\53qdi7cpnxm-4d39a5113e\\watchpoints\\watchpoint-12_542.jpg",
+            "text": "Design Prototype iterative-design-final — Edited 47.3%\nPresentation - 01 - What's XD? Presentation\nWhat's XD? #AdobeXD @demianborba\nAdobe XD is a brand new tool from Adobe Creative Cloud, designed to help\npeople communicate and iterate on designs or prototypes, fast.\nWindows 10 iOS android\nRepeat Grid\nW 1920 X -21576\nH 1080 Y -4912\nSCROLLING\nVertical\nViewport Height 1080\nAPPEARANCE\nGRID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yc2-01-transcript-exact-001",
+      "videoId": "yc2-01",
+      "family": "transcript_exact",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "peel and one of you chip",
+        "ocrQuery": "find when they tell one person to peel and the other to chip",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 4.4,
+            "endSec": 31.18,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 4.4,
+            "endSec": 31.18,
+            "speaker": 1,
+            "text": "Okay. By now, I'm guessing you've noticed that we are from the great British Isles. And some of you have commented to say that we don't do enough good traditional British food. Which is why this week, we're jumping straight in with a classic, and that's fish and chips. Yes. So we're gonna make our own chips, twice fried. Twice. And we've got some haddock, which we're gonna put into a beer batter. Okay. So it couldn't get any more British. The first thing though is our chips. Yep. Yep. So if you guys can or one of you peel and one of you chip."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 4.4,
+            "endSec": 31.18,
+            "speaker": 1,
+            "text": "Okay. By now, I'm guessing you've noticed that we are from the great British Isles. And some of you have commented to say that we don't do enough good traditional British food. Which is why this week, we're jumping straight in with a classic, and that's fish and chips. Yes. So we're gonna make our own chips, twice fried. Twice. And we've got some haddock, which we're gonna put into a beer batter. Okay. So it couldn't get any more British. The first thing though is our chips. Yep. Yep. So if you guys can or one of you peel and one of you chip."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "yc2-01-transcript-paraphrase-001",
+      "videoId": "yc2-01",
+      "family": "transcript_paraphrase",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "twice frying them",
+        "ocrQuery": "when do they explain that frying the chips twice makes them crispier",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 31.66,
+            "endSec": 60.95,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 31.66,
+            "endSec": 60.95,
+            "speaker": 1,
+            "text": "Yours making a little bit of a mess. I'll clean up in a minute, Jamie. Okay. I'm just saying it's on the hob. Awesome. Let me give it to Jamie. Yep. Now we want chips. Now for this one, we're gonna do quite thin chips, thin slices like this. Okay. It's more like french fries, really. French fries. So that's completely against the point. But when you see when we're twice frying them, you'll notice why we do that. Okay. So it's a nice crispy chip. You can leave some of the skin on if you want, but for these, I think it's even better if we take it all off all the ice. While you're doing that, I'm going to make our batter. So it's just an all purpose flour or a plain flour. Get a bit of salt,"
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 31.66,
+            "endSec": 60.95,
+            "speaker": 1,
+            "text": "Yours making a little bit of a mess. I'll clean up in a minute, Jamie. Okay. I'm just saying it's on the hob. Awesome. Let me give it to Jamie. Yep. Now we want chips. Now for this one, we're gonna do quite thin chips, thin slices like this. Okay. It's more like french fries, really. French fries. So that's completely against the point. But when you see when we're twice frying them, you'll notice why we do that. Okay. So it's a nice crispy chip. You can leave some of the skin on if you want, but for these, I think it's even better if we take it all off all the ice. While you're doing that, I'm going to make our batter. So it's just an all purpose flour or a plain flour. Get a bit of salt,"
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "yc2-01-event-localization-001",
+      "videoId": "yc2-01",
+      "family": "event_localization",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "little bit of vinegar",
+        "ocrQuery": "when do they add vinegar to the batter",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 120,
+            "endSec": 144.615,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 120,
+            "endSec": 144.615,
+            "speaker": 0,
+            "text": "Oh, never leave it unattended. And they'll cook for about five minutes. Meanwhile, we can do our fish. So the batter's there. Now there is one other secret ingredient, a little bit of vinegar. Now this In the batter? In the batter. About a tablespoon or so. And that's just enough to give it a crunch. If you don't want to use beer, you can't get hold of beer, you can just use sparkling water. It's another alternative. Now those chips are probably cooked, but I lift them out. Mhmm. I'm gonna shake it with excess oil and then drain them onto my kitchen roll."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 120,
+            "endSec": 144.615,
+            "speaker": 0,
+            "text": "Oh, never leave it unattended. And they'll cook for about five minutes. Meanwhile, we can do our fish. So the batter's there. Now there is one other secret ingredient, a little bit of vinegar. Now this In the batter? In the batter. About a tablespoon or so. And that's just enough to give it a crunch. If you don't want to use beer, you can't get hold of beer, you can just use sparkling water. It's another alternative. Now those chips are probably cooked, but I lift them out. Mhmm. I'm gonna shake it with excess oil and then drain them onto my kitchen roll."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "yc2-01-before-after-context-001",
+      "videoId": "yc2-01",
+      "family": "before_after_context",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "clip",
+        "transcriptQuery": "twice part of it",
+        "ocrQuery": "show what happens when the chips go back in for the second fry",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 196.505,
+            "endSec": 223.925,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 196.505,
+            "endSec": 223.925,
+            "speaker": 0,
+            "text": "So it's done, Ben. Cool. Nice and crispy. So pull those out. Just let them drain a little bit. Hello. Wow. Very noisy. There's a lot of Pop the fish and chips. They do. Nice crispy batter. And then if our chips go back in there, Jamie Yep. Because now it's the twice part of it, and this will make them nice and crispy. There we go. So drop those down. They will only need a minute, maybe ninety seconds to crisp up. Meanwhile, over this side, we can start plating the rest. I'm getting the sizes now. Another classic British thing. Oh. Always"
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 196.505,
+            "endSec": 223.925,
+            "speaker": 0,
+            "text": "So it's done, Ben. Cool. Nice and crispy. So pull those out. Just let them drain a little bit. Hello. Wow. Very noisy. There's a lot of Pop the fish and chips. They do. Nice crispy batter. And then if our chips go back in there, Jamie Yep. Because now it's the twice part of it, and this will make them nice and crispy. There we go. So drop those down. They will only need a minute, maybe ninety seconds to crisp up. Meanwhile, over this side, we can start plating the rest. I'm getting the sizes now. Another classic British thing. Oh. Always"
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "yc2-02-transcript-exact-001",
+      "videoId": "yc2-02",
+      "family": "transcript_exact",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "fresh chopped parsley",
+        "ocrQuery": "find when he says the garnish is fresh chopped parsley",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 245.28,
+            "endSec": 247.44,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 245.28,
+            "endSec": 247.44,
+            "speaker": 0,
+            "text": "It's just some fresh chopped parsley."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 245.28,
+            "endSec": 247.44,
+            "speaker": 0,
+            "text": "It's just some fresh chopped parsley."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "yc2-02-transcript-paraphrase-001",
+      "videoId": "yc2-02",
+      "family": "transcript_paraphrase",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "bacon grease",
+        "ocrQuery": "when do they build the chowder base with onions and bacon grease",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 50.135,
+            "endSec": 57.095,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 55.175,
+            "endSec": 57.095,
+            "speaker": 0,
+            "text": "Take advantage of the bacon grease there."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 55.175,
+            "endSec": 57.095,
+            "speaker": 0,
+            "text": "Take advantage of the bacon grease there."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "yc2-02-event-localization-001",
+      "videoId": "yc2-02",
+      "family": "event_localization",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "sugar helps",
+        "ocrQuery": "when do they add sugar and black pepper",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 61.6,
+            "endSec": 71.605,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 61.6,
+            "endSec": 65.04,
+            "speaker": 0,
+            "text": "A little bit of sugar helps the caramelizing process,"
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 61.6,
+            "endSec": 65.04,
+            "speaker": 0,
+            "text": "A little bit of sugar helps the caramelizing process,"
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "yc2-02-visual-state-001",
+      "videoId": "yc2-02",
+      "family": "visual_state",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "clip",
+        "transcriptQuery": "hot pan first thing",
+        "ocrQuery": "show when the bacon is cooking in the hot pan",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 37.34,
+            "endSec": 39.74,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 37.34,
+            "endSec": 39.74,
+            "speaker": 0,
+            "text": "Get the bacon going in a hot pan first thing."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 37.34,
+            "endSec": 39.74,
+            "speaker": 0,
+            "text": "Get the bacon going in a hot pan first thing."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "anet-01-event-localization-001",
+      "videoId": "anet-01",
+      "family": "event_localization",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "half a cup of walnuts",
+        "ocrQuery": "when do they add the walnuts to the salad",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 50.265,
+            "endSec": 52.025,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 50.265,
+            "endSec": 52.025,
+            "speaker": 0,
+            "text": "half a cup of walnuts."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 50.265,
+            "endSec": 52.025,
+            "speaker": 0,
+            "text": "half a cup of walnuts."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "anet-01-transcript-paraphrase-001",
+      "videoId": "anet-01",
+      "family": "transcript_paraphrase",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "transcript",
+        "transcriptQuery": "sweet potato",
+        "ocrQuery": "find the part where the salad gets bright orange sweet potato",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 62.185,
+            "endSec": 63.065,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 62.185,
+            "endSec": 63.065,
+            "speaker": 0,
+            "text": "sweet potato."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 62.185,
+            "endSec": 63.065,
+            "speaker": 0,
+            "text": "sweet potato."
+          },
+          {
+            "source": "transcript",
+            "startSec": 124.24,
+            "endSec": 127.52,
+            "speaker": 0,
+            "text": "Really great flavor with the sweet potatoes and the apples."
+          },
+          {
+            "source": "transcript",
+            "startSec": 178.63,
+            "endSec": 183.99,
+            "speaker": 0,
+            "text": "Of course, good at any time of the year, but especially when sweet potatoes and apples are are fresh."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "anet-01-before-after-context-001",
+      "videoId": "anet-01",
+      "family": "before_after_context",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "clip",
+        "transcriptQuery": "two tablespoons of maple syrup",
+        "ocrQuery": "show what happens right before the maple syrup goes in",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 93.589,
+            "endSec": 113.781,
+            "toleranceSec": 2
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 110.501,
+            "endSec": 113.781,
+            "speaker": 0,
+            "text": "We're gonna add in two tablespoons of maple syrup."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 110.501,
+            "endSec": 113.781,
+            "speaker": 0,
+            "text": "We're gonna add in two tablespoons of maple syrup."
+          }
+        ],
+        "ocrMatches": []
+      }
+    },
+    {
+      "id": "anet-01-visual-state-001",
+      "videoId": "anet-01",
+      "family": "visual_state",
+      "pass": true,
+      "reason": null,
+      "details": {
+        "expectedSource": "clip",
+        "transcriptQuery": "Built in salad tongs.",
+        "ocrQuery": "show when she tosses the salad with the built in tongs",
+        "spanMatch": {
+          "pass": true,
+          "expected": {
+            "startSec": 189.639,
+            "endSec": 194.839,
+            "toleranceSec": 1.5
+          },
+          "actual": {
+            "source": "transcript",
+            "startSec": 192.919,
+            "endSec": 194.839,
+            "speaker": 0,
+            "text": "Built in salad tongs."
+          }
+        },
+        "frameMatch": {
+          "pass": false,
+          "expected": [],
+          "actual": null
+        },
+        "transcriptMatches": [
+          {
+            "source": "transcript",
+            "startSec": 192.919,
+            "endSec": 194.839,
+            "speaker": 0,
+            "text": "Built in salad tongs."
+          }
+        ],
+        "ocrMatches": []
+      }
+    }
+  ]
+}
