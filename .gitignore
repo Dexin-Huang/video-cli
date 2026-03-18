@@ -1,9 +1,30 @@
+# Data & artifacts
 data/
-.tmp_cli_test/
-.tmp_live/
-.tmp_arch/
-node_modules/
-.env
 evals/results/
-.tmp_live/
-.tmp_eval/
+goldens/results/
+
+# Temp directories
+.tmp_*/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+
+# External references
+reference/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Claude / Codex sessions
+.claude/
+.codex/
+SESSION_SOURCES.md
