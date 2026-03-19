@@ -67,7 +67,7 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
   // Temporal coherence: boost items in regions where multiple items score well
   const all = Array.from(byKey.values());
   for (const a of all) { const at = a.atSec ?? a.startSec ?? 0;
-    a.score += 0.02 * all.filter(b => b !== a && Math.abs(at - (b.atSec ?? b.startSec ?? 0)) < 8 && b.score > 0).length; }
+    a.score += 0.02 * all.filter(b => b !== a && Math.abs(at - (b.atSec ?? b.startSec ?? 0)) < 5 && b.score > 0).length; }
   let results = all.sort((a, b) => b.score - a.score);
   if (KNOBS.dedupeWindowSec > 0) {
     const kept = [];
