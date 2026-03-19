@@ -34,8 +34,10 @@ async function buildSearchEmbeddings({ embedText, embedImage, apiKey, manifest, 
   return items;
 }
 
+const _STOPS = new Set('the and that this with from have are was were for not they what been will when your like just also about into more some very then there here these those would could other than show where which does scene moment visual'.split(' '));
+
 async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, topK }) {
-  // --- Stage 1: Cosine scoring + Z-norm + lexical boost ---
+  // --- Cosine scoring + Z-norm + lexical boost ---
   const scored = [];
   for (const item of embeddings) {
     if (item.source === 'ocr' && item.text && item.text.length < KNOBS.minOcrTextLen) continue;
@@ -49,51 +51,34 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
   }
   scored.sort((a, b) => b.score - a.score);
 
-  // --- Stage 2: Classify query and expand candidates for visual/OCR queries ---
-  let candidates = scored.slice(0, 10);
+  // --- Keyword search descriptions using query text ---
+  const candidates = scored.slice(0, 10);
   if (query && videoId) {
-    try {
-      const qtype = await lib.classifyQuery(query);
+    const terms = query.toLowerCase().split(/\W+/).filter(w => w.length > 3 && !_STOPS.has(w));
+    if (terms.length > 0) {
       const desc = lib.loadDescriptions(videoId);
-      if ((qtype === 'visual' || qtype === 'cross_modal') && desc && desc.items) {
-        // For visual queries: ask LLM to find the best-matching description
-        const descList = desc.items.map((d, i) =>
-          `[${i}] @${d.atSec}s: ${(d.description || '').slice(0, 100)}`).join('\n');
-        const pick = await lib.askFlashLite(
-          `Which frame description best matches this video search query?\n\nQuery: "${query}"\n\nFrame descriptions:\n${descList}\n\nReturn ONLY the index number of the single best match.`,
-          { maxTokens: 10 }
-        );
-        const idx = parseInt(pick.text);
-        if (Number.isFinite(idx) && idx >= 0 && idx < desc.items.length) {
-          const d = desc.items[idx];
-          candidates.unshift({ source: 'description', atSec: d.atSec, text: d.description,
-            startSec: null, endSec: null, score: 999, speaker: null, framePath: null });
-        }
-      } else if (qtype === 'ocr' && desc && desc.items) {
-        // For OCR queries: search descriptions that mention on-screen text
-        const descList = desc.items.filter(d => d.description && d.description.length > 20)
-          .map((d, i) => `[${i}] @${d.atSec}s: ${(d.description || '').slice(0, 100)}`).join('\n');
-        const pick = await lib.askFlashLite(
-          `Which frame description shows the on-screen text relevant to this query?\n\nQuery: "${query}"\n\nFrame descriptions:\n${descList}\n\nReturn ONLY the index number.`,
-          { maxTokens: 10 }
-        );
-        const idx = parseInt(pick.text);
-        const filtered = desc.items.filter(d => d.description && d.description.length > 20);
-        if (Number.isFinite(idx) && idx >= 0 && idx < filtered.length) {
-          const d = filtered[idx];
-          candidates.unshift({ source: 'description', atSec: d.atSec, text: d.description,
-            startSec: null, endSec: null, score: 999, speaker: null, framePath: null });
+      if (desc && desc.items) {
+        const added = new Set();
+        for (const d of desc.items) {
+          if (!d.description || added.has(d.atSec)) continue;
+          const dt = d.description.toLowerCase();
+          const hits = terms.filter(t => dt.includes(t)).length;
+          if (hits >= 2 || (hits >= 1 && terms.length <= 2)) {
+            added.add(d.atSec);
+            candidates.push({ source: 'description', atSec: d.atSec, text: d.description,
+              startSec: null, endSec: null, score: hits / terms.length, speaker: null, framePath: null });
+          }
         }
       }
-    } catch {}
+    }
   }
 
-  // --- Stage 3: LLM rerank final candidates ---
-  if (query) {
-    try { candidates = await lib.rerankResults(query, candidates); } catch {}
+  // --- LLM rerank combined candidates ---
+  if (query && candidates.length > 5) {
+    try { candidates.splice(0, candidates.length, ...(await lib.rerankResults(query, candidates))); } catch {}
   }
 
-  // --- Stage 4: Cross-source dedup ---
+  // --- Cross-source dedup ---
   const kept = [];
   for (const r of candidates) {
     const at = r.atSec ?? r.startSec ?? 0;
@@ -101,7 +86,7 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
       kept.push(r);
   }
 
-  // --- Stage 5: Span construction ---
+  // --- Span construction ---
   for (const r of kept) {
     if (r.atSec != null && r.startSec == null) {
       r.startSec = Math.max(0, r.atSec - 2);
