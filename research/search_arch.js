@@ -18,24 +18,22 @@ async function buildSearchEmbeddings({ embedText, embedImage, apiKey, manifest, 
 async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, topK }) {
   const byKey = new Map(), q = (query || '').toLowerCase();
   const terms = q.split(/\W+/).filter(w => w.length > 3 && !_S.has(w)), stems = terms.map(_st);
-  // 1. Cosine scoring + stem-aware boost
+
+  // STAGE 1 — HORIZONTAL SEARCH: cosine + lexical + descriptions
   for (const item of embeddings) {
     if (item.source === 'ocr' && item.text && item.text.length < KNOBS.minOcrTextLen) continue;
-    const score = lib.cosine(queryVec, item.vector);
     const at = item.atSec ?? item.startSec ?? 0;
-    byKey.set(`${item.source}:${at}`, { score, source: item.source, index: item.index, atSec: item.atSec ?? null,
-      startSec: item.startSec ?? null, endSec: item.endSec ?? null, speaker: item.speaker ?? null,
-      framePath: item.framePath ?? null, text: item.text ?? null });
-  }
-  // 2. Lexical boost + Z-normalize + post-norm boost
-  for (const lex of (lexicalMatches || [])) {
-    const at = lex.atSec ?? lex.startSec ?? 0, key = `${lex.source}:${at}`, ex = byKey.get(key);
-    if (ex) ex.score += 0.5; else byKey.set(key, { score: 0.5, source: lex.source, atSec: lex.atSec ?? null,
-      startSec: lex.startSec ?? null, endSec: lex.endSec ?? null, speaker: lex.speaker ?? null, framePath: lex.framePath ?? null, text: lex.text ?? null });
+    byKey.set(`${item.source}:${at}`, { score: lib.cosine(queryVec, item.vector), source: item.source,
+      index: item.index, atSec: item.atSec ?? null, startSec: item.startSec ?? null, endSec: item.endSec ?? null,
+      speaker: item.speaker ?? null, framePath: item.framePath ?? null, text: item.text ?? null });
   }
   lib.zNormalizeScores(Array.from(byKey.values()));
-  for (const lex of (lexicalMatches || [])) { const ex = byKey.get(`${lex.source}:${lex.atSec ?? lex.startSec ?? 0}`); if (ex) ex.score += 1.0; }
-  // 3. IDF-weighted description search with stem matching + visual boost
+  // Lexical boost (post-norm only — pre-norm gets washed out by Z-norm)
+  for (const lex of (lexicalMatches || [])) {
+    const ex = byKey.get(`${lex.source}:${lex.atSec ?? lex.startSec ?? 0}`);
+    if (ex) ex.score += 1.0;
+  }
+  // IDF-weighted description search
   const vid = videoId || (embeddings.find(e => e.framePath)?.framePath?.match(/videos[/\\]([^/\\]+)/)?.[1]);
   if (stems.length > 0 && vid) {
     const desc = lib.loadDescriptions(vid);
@@ -50,15 +48,11 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
             startSec: null, endSec: null, text: d.description, speaker: null, framePath: null }); } }
     }
   }
-  // Cross-source agreement: boost descriptions confirmed by nearby lexical matches
-  for (const lex of (lexicalMatches || [])) { const lt = lex.atSec ?? lex.startSec ?? 0;
-    for (const [, d] of byKey) if (d.source === 'description' && Math.abs((d.atSec ?? 0) - lt) < 5) d.score += 0.3; }
-  // 4. Sort + selective LLM rerank when channels disagree
-  let allItems = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
-  if (query && allItems.some(r => r.source === 'description')) {
-    try { lib.resetQueryCallCount(); allItems = await lib.rerankResults(query, allItems); } catch {} }
-  // Same-source dedup + span construction
-  let results = allItems;
+
+  // STAGE 2 — VERTICAL COLLAPSE: LLM rerank + dedup + spans
+  let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
+  if (query && results.some(r => r.source === 'description')) {
+    try { lib.resetQueryCallCount(); results = await lib.rerankResults(query, results); } catch {} }
   const kept = []; for (const r of results) { const at = r.atSec ?? r.startSec ?? 0;
     if (!kept.some(k => Math.abs(at - (k.atSec ?? k.startSec ?? 0)) < KNOBS.dedupeWindowSec)) kept.push(r); }
   for (const r of kept) {
