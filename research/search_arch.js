@@ -48,7 +48,23 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
       startSec: item.startSec ?? null, endSec: item.endSec ?? null, speaker: item.speaker ?? null,
       framePath: item.framePath ?? null, text: item.text ?? null });
   }
-  // --- Keyword search descriptions using query text ---
+  // --- Lexical boost + Z-normalize ---
+  for (const lex of (lexicalMatches || [])) {
+    const at = lex.atSec ?? lex.startSec ?? 0;
+    const key = `${lex.source}:${at}`;
+    const existing = byKey.get(key);
+    if (existing) existing.score += 0.5;
+    else byKey.set(key, { score: 0.5, source: lex.source, atSec: lex.atSec ?? null,
+      startSec: lex.startSec ?? null, endSec: lex.endSec ?? null, speaker: lex.speaker ?? null,
+      framePath: lex.framePath ?? null, text: lex.text ?? null });
+  }
+  lib.zNormalizeScores(Array.from(byKey.values()));
+  for (const lex of (lexicalMatches || [])) {
+    const at = lex.atSec ?? lex.startSec ?? 0;
+    const existing = byKey.get(`${lex.source}:${at}`);
+    if (existing) existing.score += 1.0;
+  }
+  // --- Keyword search descriptions AFTER Z-norm with competitive fixed scores ---
   if (query && videoId) {
     const terms = query.toLowerCase().split(/\W+/).filter(w => w.length > 3 && !_STOPS.has(w));
     if (terms.length > 0) {
@@ -61,29 +77,12 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
           if (hits >= 2 || (hits >= 1 && terms.length <= 2)) {
             const dk = `description:${d.atSec}`;
             if (!byKey.has(dk))
-              byKey.set(dk, { score: hits / terms.length, source: 'description', atSec: d.atSec,
+              byKey.set(dk, { score: 1.5 + hits * 0.5, source: 'description', atSec: d.atSec,
                 startSec: null, endSec: null, text: d.description, speaker: null, framePath: null });
           }
         }
       }
     }
-  }
-  // --- Lexical boost ---
-  for (const lex of (lexicalMatches || [])) {
-    const at = lex.atSec ?? lex.startSec ?? 0;
-    const key = `${lex.source}:${at}`;
-    const existing = byKey.get(key);
-    if (existing) existing.score += 0.5;
-    else byKey.set(key, { score: 0.5, source: lex.source, atSec: lex.atSec ?? null,
-      startSec: lex.startSec ?? null, endSec: lex.endSec ?? null, speaker: lex.speaker ?? null,
-      framePath: lex.framePath ?? null, text: lex.text ?? null });
-  }
-  // --- Z-normalize + post-norm lexical boost ---
-  lib.zNormalizeScores(Array.from(byKey.values()));
-  for (const lex of (lexicalMatches || [])) {
-    const at = lex.atSec ?? lex.startSec ?? 0;
-    const existing = byKey.get(`${lex.source}:${at}`);
-    if (existing) existing.score += 1.0;
   }
   // --- Sort + cross-source dedup ---
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
