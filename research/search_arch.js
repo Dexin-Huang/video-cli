@@ -15,7 +15,7 @@ async function buildSearchEmbeddings({ embedText, embedImage, apiKey, manifest, 
   return items;
 }
 
-function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, topK }) {
+async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, topK }) {
   const byKey = new Map(), q = (query || '').toLowerCase();
   const terms = q.split(/\W+/).filter(w => w.length > 3 && !_S.has(w)), stems = terms.map(_st);
   // 1. Cosine scoring + stem-aware boost
@@ -53,8 +53,13 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
   // Cross-source agreement: boost descriptions confirmed by nearby lexical matches
   for (const lex of (lexicalMatches || [])) { const lt = lex.atSec ?? lex.startSec ?? 0;
     for (const [, d] of byKey) if (d.source === 'description' && Math.abs((d.atSec ?? 0) - lt) < 5) d.score += 0.3; }
-  // 4. Sort + same-source dedup + span construction
-  let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
+  // 4. Sort + selective LLM rerank when channels disagree
+  let allItems = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
+  if (query) { const topE = allItems.find(r => r.source !== 'description'), topD = allItems.find(r => r.source === 'description');
+    if (topE && topD && Math.abs((topE.atSec ?? topE.startSec ?? 0) - (topD.atSec ?? 0)) > 10) {
+      try { lib.resetQueryCallCount(); allItems = await lib.rerankResults(query, allItems); } catch {} } }
+  // Same-source dedup + span construction
+  let results = allItems;
   const kept = []; for (const r of results) { const at = r.atSec ?? r.startSec ?? 0;
     if (!kept.some(k => Math.abs(at - (k.atSec ?? k.startSec ?? 0)) < KNOBS.dedupeWindowSec)) kept.push(r); }
   for (const r of kept) {
