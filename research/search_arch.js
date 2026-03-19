@@ -21,8 +21,7 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
   // 1. Cosine scoring + stem-aware boost
   for (const item of embeddings) {
     if (item.source === 'ocr' && item.text && item.text.length < KNOBS.minOcrTextLen) continue;
-    let score = lib.cosine(queryVec, item.vector);
-    if (stems.length > 0 && item.text) { const lt = item.text.toLowerCase(); score += stems.filter(s => lt.includes(s)).length * 0.05; }
+    const score = lib.cosine(queryVec, item.vector);
     const at = item.atSec ?? item.startSec ?? 0;
     byKey.set(`${item.source}:${at}`, { score, source: item.source, index: item.index, atSec: item.atSec ?? null,
       startSec: item.startSec ?? null, endSec: item.endSec ?? null, speaker: item.speaker ?? null,
