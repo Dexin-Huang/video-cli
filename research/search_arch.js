@@ -65,6 +65,13 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
     }
     results = kept;
   }
+  // Set centered 4s spans for point-based results (descriptions, OCR, frames)
+  for (const r of results) {
+    if (r.atSec != null && r.startSec == null) {
+      r.startSec = Math.max(0, r.atSec - 1);
+      r.endSec = r.atSec + 3;
+    }
+  }
   // Save original spans before capping, then cap
   const origSpans = results.slice(0, topK).map(r => {
     const s = r.startSec ?? r.atSec ?? 0, e = r.endSec ?? (s + 5);
