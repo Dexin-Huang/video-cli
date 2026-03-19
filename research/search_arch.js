@@ -55,9 +55,8 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
     for (const [, d] of byKey) if (d.source === 'description' && Math.abs((d.atSec ?? 0) - lt) < 5) d.score += 0.3; }
   // 4. Sort + selective LLM rerank when channels disagree
   let allItems = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
-  if (query) { const topE = allItems.find(r => r.source !== 'description'), topD = allItems.find(r => r.source === 'description');
-    if (topE && topD && Math.abs((topE.atSec ?? topE.startSec ?? 0) - (topD.atSec ?? 0)) > 5) {
-      try { lib.resetQueryCallCount(); allItems = await lib.rerankResults(query, allItems); } catch {} } }
+  if (query && allItems.some(r => r.source === 'description')) {
+    try { lib.resetQueryCallCount(); allItems = await lib.rerankResults(query, allItems); } catch {} }
   // Same-source dedup + span construction
   let results = allItems;
   const kept = []; for (const r of results) { const at = r.atSec ?? r.startSec ?? 0;
