@@ -1,7 +1,7 @@
 // search_arch.js — THE EDITABLE FILE
 const fs = require('node:fs');
 const KNOBS = {
-  dimensions: 768, framesEnabled: true, dedupeWindowSec: 1, maxSpanSec: 15, minOcrTextLen: 10,
+  dimensions: 768, framesEnabled: false, dedupeWindowSec: 1, maxSpanSec: 15, minOcrTextLen: 10,
 };
 
 async function buildSearchEmbeddings({ embedText, embedImage, apiKey, manifest, ocr, transcript }) {
