@@ -89,7 +89,7 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
   const kept = [];
   for (const r of results) {
     const at = r.atSec ?? r.startSec ?? 0;
-    if (!kept.some(k => Math.abs(at - (k.atSec ?? k.startSec ?? 0)) < KNOBS.dedupeWindowSec))
+    if (!kept.some(k => Math.abs(at - (k.atSec ?? k.startSec ?? 0)) < KNOBS.dedupeWindowSec && r.source === k.source))
       kept.push(r);
   }
   results = kept;
