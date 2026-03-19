@@ -55,6 +55,35 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
     const existing = byKey.get(`${item.source}:${at}`);
     if (existing) existing.score += 1.0;
   }
+  // Proxy-query description search: use top embedding's text to find matching descriptions
+  const videoId = _extractVideoId(embeddings);
+  if (videoId) {
+    const sorted = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
+    // Extract key terms from top-3 text results as query proxy
+    const stops = new Set(['the','and','that','this','with','from','have','are','was','were','for','not','they','what','been','will','when','your','like','just','also','about','into','more','some','very','then','there','here','these','those','would','could','other','than']);
+    const terms = new Set();
+    for (const r of sorted.slice(0, 3)) {
+      if (!r.text) continue;
+      for (const w of r.text.toLowerCase().split(/\W+/))
+        if (w.length > 3 && !stops.has(w)) terms.add(w);
+    }
+    if (terms.size > 0) {
+      const desc = lib.loadDescriptions(videoId);
+      if (desc && desc.items) {
+        const termArr = [...terms];
+        for (const d of desc.items) {
+          const dt = (d.description || '').toLowerCase();
+          const hits = termArr.filter(t => dt.includes(t)).length;
+          if (hits >= 2) { // require 2+ matching terms
+            const dk = `description:${d.atSec}`;
+            if (!byKey.has(dk))
+              byKey.set(dk, { score: sorted[0].score * 0.6, source: 'description', atSec: d.atSec,
+                startSec: null, endSec: null, text: d.description, speaker: null, framePath: null });
+          }
+        }
+      }
+    }
+  }
   // Sort + cross-source dedup
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
   if (KNOBS.dedupeWindowSec > 0) {
@@ -78,6 +107,12 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
     if (r.startSec != null && r.endSec != null && r.endSec - r.startSec > KNOBS.maxSpanSec)
       r.endSec = r.startSec + KNOBS.maxSpanSec;
   return results.slice(0, topK);
+}
+
+function _extractVideoId(embeddings) {
+  for (const item of embeddings)
+    if (item.framePath) { const m = item.framePath.match(/videos[/\\]([^/\\]+)/); if (m) return m[1]; }
+  return null;
 }
 
 module.exports = { KNOBS, buildSearchEmbeddings, rankAndMerge };
