@@ -56,7 +56,7 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
   // 4. Sort + same-source dedup + span construction
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
   const kept = []; for (const r of results) { const at = r.atSec ?? r.startSec ?? 0;
-    if (!kept.some(k => Math.abs(at - (k.atSec ?? k.startSec ?? 0)) < KNOBS.dedupeWindowSec && r.source === k.source)) kept.push(r); }
+    if (!kept.some(k => Math.abs(at - (k.atSec ?? k.startSec ?? 0)) < KNOBS.dedupeWindowSec)) kept.push(r); }
   for (const r of kept) {
     if (r.atSec != null && r.startSec == null) { r.startSec = Math.max(0, r.atSec - 2); r.endSec = r.atSec + 2; }
     if (r.startSec != null && r.endSec != null && r.endSec - r.startSec > KNOBS.maxSpanSec) r.endSec = r.startSec + KNOBS.maxSpanSec;
