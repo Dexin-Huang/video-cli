@@ -34,8 +34,10 @@ async function buildSearchEmbeddings({ embedText, embedImage, apiKey, manifest, 
   return items;
 }
 
+const _STOPS = new Set('the and that this with from have are was were for not they what been will when your like just also about into more some very then there here these those would could other than show where which does scene moment visual first after before during being'.split(' '));
+
 function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, topK }) {
-  // Score all embedding items
+  // --- Score embedding items ---
   const byKey = new Map();
   for (const item of embeddings) {
     if (item.source === 'ocr' && item.text && item.text.length < KNOBS.minOcrTextLen) continue;
@@ -56,23 +58,45 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
       startSec: lex.startSec ?? null, endSec: lex.endSec ?? null, speaker: lex.speaker ?? null,
       framePath: lex.framePath ?? null, text: lex.text ?? null });
   }
-  // Z-normalize by source + post-norm lexical boost
+  // Z-normalize by source
   lib.zNormalizeScores(Array.from(byKey.values()));
+  // Post-norm lexical boost
   for (const lex of (lexicalMatches || [])) {
     const at = lex.atSec ?? lex.startSec ?? 0;
     const existing = byKey.get(`${lex.source}:${at}`);
     if (existing) existing.score += 1.0;
   }
-  // Sort + cross-source dedup
+  // --- Keyword search descriptions using query text (added AFTER Z-norm) ---
+  const vid = videoId || _extractVideoId(embeddings);
+  if (query && vid) {
+    const terms = query.toLowerCase().split(/\W+/).filter(w => w.length > 3 && !_STOPS.has(w));
+    if (terms.length > 0) {
+      const desc = lib.loadDescriptions(vid);
+      if (desc && desc.items) {
+        for (const d of desc.items) {
+          if (!d.description) continue;
+          const dt = d.description.toLowerCase();
+          const hits = terms.filter(t => dt.includes(t)).length;
+          if (hits >= 2 || (hits >= 1 && terms.length <= 2)) {
+            const dk = `description:${d.atSec}`;
+            if (!byKey.has(dk))
+              byKey.set(dk, { score: 1.5 + hits, source: 'description', atSec: d.atSec,
+                startSec: null, endSec: null, text: d.description, speaker: null, framePath: null });
+          }
+        }
+      }
+    }
+  }
+  // Sort + same-source dedup
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
   const kept = [];
   for (const r of results) {
     const at = r.atSec ?? r.startSec ?? 0;
-    if (!kept.some(k => Math.abs(at - (k.atSec ?? k.startSec ?? 0)) < KNOBS.dedupeWindowSec))
+    if (!kept.some(k => Math.abs(at - (k.atSec ?? k.startSec ?? 0)) < KNOBS.dedupeWindowSec && r.source === k.source))
       kept.push(r);
   }
   results = kept;
-  // Centered 4s spans for point-based results
+  // Centered 4s spans for point results
   for (const r of results) {
     if (r.atSec != null && r.startSec == null) {
       r.startSec = Math.max(0, r.atSec - 2);
@@ -84,6 +108,12 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
     if (r.startSec != null && r.endSec != null && r.endSec - r.startSec > KNOBS.maxSpanSec)
       r.endSec = r.startSec + KNOBS.maxSpanSec;
   return results.slice(0, topK);
+}
+
+function _extractVideoId(embeddings) {
+  for (const item of embeddings)
+    if (item.framePath) { const m = item.framePath.match(/videos[/\\]([^/\\]+)/); if (m) return m[1]; }
+  return null;
 }
 
 module.exports = { KNOBS, buildSearchEmbeddings, rankAndMerge };
