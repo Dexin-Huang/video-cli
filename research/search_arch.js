@@ -66,21 +66,38 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
     const existing = byKey.get(`${lex.source}:${at}`);
     if (existing) existing.score += 1.0;
   }
-  // --- Keyword search descriptions using query text (added AFTER Z-norm) ---
+  // --- IDF-weighted description search using query text ---
   const vid = videoId || _extractVideoId(embeddings);
   if (query && vid) {
     const terms = query.toLowerCase().split(/\W+/).filter(w => w.length > 3 && !_STOPS.has(w));
     if (terms.length > 0) {
       const desc = lib.loadDescriptions(vid);
       if (desc && desc.items) {
+        // Compute IDF: how many descriptions contain each term
+        const docFreq = {};
+        for (const d of desc.items) {
+          const dt = (d.description || '').toLowerCase();
+          for (const t of terms) if (dt.includes(t) && !docFreq[t + ':' + d.atSec]) {
+            docFreq[t] = (docFreq[t] || 0) + 1;
+            docFreq[t + ':' + d.atSec] = true; // prevent double-counting
+          }
+        }
+        const N = desc.items.length;
         for (const d of desc.items) {
           if (!d.description) continue;
           const dt = d.description.toLowerCase();
-          const hits = terms.filter(t => dt.includes(t)).length;
-          if (hits >= 2 || (hits >= 1 && terms.length <= 2)) {
+          let tfidfScore = 0;
+          let hitCount = 0;
+          for (const t of terms) {
+            if (dt.includes(t)) {
+              hitCount++;
+              tfidfScore += Math.log(N / (docFreq[t] || 1)); // IDF weight
+            }
+          }
+          if (hitCount >= 2 || (hitCount >= 1 && terms.length <= 2)) {
             const dk = `description:${d.atSec}`;
             if (!byKey.has(dk))
-              byKey.set(dk, { score: 1.0 + hits * 0.5, source: 'description', atSec: d.atSec,
+              byKey.set(dk, { score: 0.5 + tfidfScore * 0.3, source: 'description', atSec: d.atSec,
                 startSec: null, endSec: null, text: d.description, speaker: null, framePath: null });
           }
         }
