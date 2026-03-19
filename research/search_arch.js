@@ -79,8 +79,8 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
   // Set centered 4s spans for point-based results (descriptions, OCR, frames)
   for (const r of results) {
     if (r.atSec != null && r.startSec == null) {
-      r.startSec = Math.max(0, r.atSec - 1);
-      r.endSec = r.atSec + 3;
+      r.startSec = Math.max(0, r.atSec - 2);
+      r.endSec = r.atSec + 2;
     }
   }
   // Cap long transcript spans
