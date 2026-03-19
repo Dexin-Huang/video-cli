@@ -36,8 +36,8 @@ async function buildSearchEmbeddings({ embedText, embedImage, apiKey, manifest, 
 
 const _STOPS = new Set('the and that this with from have are was were for not they what been will when your like just also about into more some very then there here these those would could other than show where which does scene moment visual first after before during'.split(' '));
 
-async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, topK }) {
-  // --- Score embeddings + keyword-search descriptions ---
+function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, topK }) {
+  // --- Score all embedding items ---
   const byKey = new Map();
   for (const item of embeddings) {
     if (item.source === 'ocr' && item.text && item.text.length < KNOBS.minOcrTextLen) continue;
@@ -48,7 +48,7 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
       startSec: item.startSec ?? null, endSec: item.endSec ?? null, speaker: item.speaker ?? null,
       framePath: item.framePath ?? null, text: item.text ?? null });
   }
-  // Search descriptions using query keywords (free, no API call)
+  // --- Keyword search descriptions using query text ---
   if (query && videoId) {
     const terms = query.toLowerCase().split(/\W+/).filter(w => w.length > 3 && !_STOPS.has(w));
     if (terms.length > 0) {
@@ -68,7 +68,7 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
       }
     }
   }
-  // Lexical boost for exact matches
+  // --- Lexical boost ---
   for (const lex of (lexicalMatches || [])) {
     const at = lex.atSec ?? lex.startSec ?? 0;
     const key = `${lex.source}:${at}`;
@@ -78,20 +78,15 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
       startSec: lex.startSec ?? null, endSec: lex.endSec ?? null, speaker: lex.speaker ?? null,
       framePath: lex.framePath ?? null, text: lex.text ?? null });
   }
-  // Z-normalize by source
+  // --- Z-normalize + post-norm lexical boost ---
   lib.zNormalizeScores(Array.from(byKey.values()));
-  // Post-norm lexical boost
   for (const lex of (lexicalMatches || [])) {
     const at = lex.atSec ?? lex.startSec ?? 0;
     const existing = byKey.get(`${lex.source}:${at}`);
     if (existing) existing.score += 1.0;
   }
-  // Sort, then LLM rerank if descriptions were added (otherwise pure cosine is fine)
+  // --- Sort + cross-source dedup ---
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
-  const hasDescs = results.some(r => r.source === 'description');
-  if (query && hasDescs) {
-    try { results = await lib.rerankResults(query, results); } catch {}
-  }
   const kept = [];
   for (const r of results) {
     const at = r.atSec ?? r.startSec ?? 0;
@@ -99,7 +94,7 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
       kept.push(r);
   }
   results = kept;
-  // Span construction
+  // --- Span construction ---
   for (const r of results) {
     if (r.atSec != null && r.startSec == null) {
       r.startSec = Math.max(0, r.atSec - 2);
