@@ -74,7 +74,7 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
           if (!d.description) continue;
           const dt = d.description.toLowerCase();
           const hits = terms.filter(t => dt.includes(t)).length;
-          if (hits >= 2 || (hits >= 1 && terms.length <= 2)) {
+          if (hits >= 1) {
             const dk = `description:${d.atSec}`;
             if (!byKey.has(dk))
               byKey.set(dk, { score: 1.5 + hits * 0.5, source: 'description', atSec: d.atSec,
