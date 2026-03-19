@@ -62,7 +62,7 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
     const at = item.atSec ?? item.startSec ?? 0;
     const key = `${item.source}:${at}`;
     const existing = byKey.get(key);
-    if (existing) existing.score += 0.5;
+    if (existing) existing.score += 1.0;
   }
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
   if (KNOBS.dedupeWindowSec > 0) {
