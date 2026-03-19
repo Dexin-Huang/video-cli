@@ -80,7 +80,7 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
           if (hits >= 2 || (hits >= 1 && terms.length <= 2)) {
             const dk = `description:${d.atSec}`;
             if (!byKey.has(dk))
-              byKey.set(dk, { score: 1.5 + hits, source: 'description', atSec: d.atSec,
+              byKey.set(dk, { score: 1.0 + hits * 0.5, source: 'description', atSec: d.atSec,
                 startSec: null, endSec: null, text: d.description, speaker: null, framePath: null });
           }
         }
