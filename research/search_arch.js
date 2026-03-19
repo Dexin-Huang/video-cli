@@ -46,15 +46,6 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
       framePath: item.framePath ?? null, text: item.text ?? null };
     if (!byKey.has(key) || score > byKey.get(key).score) byKey.set(key, entry);
   }
-  for (const item of (lexicalMatches || [])) {
-    const at = item.atSec ?? item.startSec ?? 0;
-    const key = `${item.source}:${at}`;
-    const existing = byKey.get(key);
-    if (existing) existing.score += 0.5;
-    else byKey.set(key, { score: 0.5, source: item.source, atSec: item.atSec ?? null,
-      startSec: item.startSec ?? null, endSec: item.endSec ?? null, speaker: item.speaker ?? null,
-      framePath: item.framePath ?? null, text: item.text ?? null });
-  }
   // Z-normalize scores within each source type for fair cross-source ranking
   const bySource = {};
   for (const [, item] of byKey) {
@@ -65,6 +56,13 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
     const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
     const std = Math.sqrt(scores.reduce((a, b) => a + (b - mean) ** 2, 0) / scores.length) || 1;
     for (const item of items) item.score = (item.score - mean) / std;
+  }
+  // Apply lexical boost AFTER normalization for consistent scale impact
+  for (const item of (lexicalMatches || [])) {
+    const at = item.atSec ?? item.startSec ?? 0;
+    const key = `${item.source}:${at}`;
+    const existing = byKey.get(key);
+    if (existing) existing.score += 0.5;
   }
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
   if (KNOBS.dedupeWindowSec > 0) {
