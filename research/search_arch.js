@@ -86,8 +86,11 @@ async function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatch
     const existing = byKey.get(`${lex.source}:${at}`);
     if (existing) existing.score += 1.0;
   }
-  // Sort + cross-source dedup
+  // Sort, then LLM rerank top candidates
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
+  if (query) {
+    try { results = await lib.rerankResults(query, results); } catch {}
+  }
   const kept = [];
   for (const r of results) {
     const at = r.atSec ?? r.startSec ?? 0;
