@@ -50,6 +50,9 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
             startSec: null, endSec: null, text: d.description, speaker: null, framePath: null }); } }
     }
   }
+  // Cross-source agreement: boost descriptions confirmed by nearby lexical matches
+  for (const lex of (lexicalMatches || [])) { const lt = lex.atSec ?? lex.startSec ?? 0;
+    for (const [, d] of byKey) if (d.source === 'description' && Math.abs((d.atSec ?? 0) - lt) < 5) d.score += 0.3; }
   // 4. Sort + same-source dedup + span construction
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
   const kept = []; for (const r of results) { const at = r.atSec ?? r.startSec ?? 0;
