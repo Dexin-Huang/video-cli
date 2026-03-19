@@ -55,6 +55,17 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
       startSec: item.startSec ?? null, endSec: item.endSec ?? null, speaker: item.speaker ?? null,
       framePath: item.framePath ?? null, text: item.text ?? null });
   }
+  // Z-normalize scores within each source type for fair cross-source ranking
+  const bySource = {};
+  for (const [, item] of byKey) {
+    (bySource[item.source] ??= []).push(item);
+  }
+  for (const items of Object.values(bySource)) {
+    const scores = items.map(i => i.score);
+    const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+    const std = Math.sqrt(scores.reduce((a, b) => a + (b - mean) ** 2, 0) / scores.length) || 1;
+    for (const item of items) item.score = (item.score - mean) / std;
+  }
   let results = Array.from(byKey.values()).sort((a, b) => b.score - a.score);
   if (KNOBS.dedupeWindowSec > 0) {
     const kept = [];
