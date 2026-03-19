@@ -58,10 +58,11 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
     const ex = byKey.get(`${lex.source}:${lex.atSec ?? lex.startSec ?? 0}`);
     if (ex) ex.score += 1.0;
   }
-  // 3. IDF-weighted description search with prefix stemming
+  // 3. IDF-weighted description search with prefix stemming + visual boost
   const vid = videoId || _vid(embeddings);
+  const q = (query || '').toLowerCase();
   if (query && vid) {
-    const terms = query.toLowerCase().split(/\W+/).filter(w => w.length > 3 && !_STOPS.has(w));
+    const terms = q.split(/\W+/).filter(w => w.length > 3 && !_STOPS.has(w));
     const stems = terms.map(_stem);
     if (stems.length > 0) {
       const desc = lib.loadDescriptions(vid);
@@ -77,7 +78,8 @@ function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, to
           for (let i = 0; i < stems.length; i++) if (dt.includes(stems[i])) { hits++; idf += Math.log(N / (df[terms[i]] || 1)); }
           if (hits >= 2 || (hits >= 1 && terms.length <= 2)) {
             const dk = `description:${d.atSec}`;
-            if (!byKey.has(dk)) byKey.set(dk, { score: 0.5 + idf * 0.3, source: 'description', atSec: d.atSec,
+            const isVisual = /\b(show|scene|visual|graphic|display|image|diagram|wearing|appear|look)\b/.test(q);
+            if (!byKey.has(dk)) byKey.set(dk, { score: (isVisual ? 0.8 : 0.5) + idf * 0.3, source: 'description', atSec: d.atSec,
               startSec: null, endSec: null, text: d.description, speaker: null, framePath: null });
           }
         }
