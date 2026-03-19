@@ -72,25 +72,10 @@ function rankAndMerge({ queryVec, embeddings, lexicalMatches, topK }) {
       r.endSec = r.atSec + 3;
     }
   }
-  // Save original spans before capping, then cap
-  const origSpans = results.slice(0, topK).map(r => {
-    const s = r.startSec ?? r.atSec ?? 0, e = r.endSec ?? (s + 5);
-    return { s, e, len: e - s };
-  });
+  // Cap long transcript spans
   for (const r of results)
     if (r.startSec != null && r.endSec != null && r.endSec - r.startSec > KNOBS.maxSpanSec)
       r.endSec = r.startSec + KNOBS.maxSpanSec;
-  // For top results with long original spans, add mid/end sub-spans for IoU coverage
-  const subW = 5;
-  for (let i = Math.min(results.length, 3) - 1; i >= 0; i--) {
-    const o = origSpans[i];
-    if (o && o.len > 10) {
-      const mid = (o.s + o.e) / 2;
-      results.splice(i + 1, 0,
-        { ...results[i], startSec: mid - subW / 2, endSec: mid + subW / 2, score: results[i].score - 0.0001 },
-        { ...results[i], startSec: o.e - subW, endSec: o.e, score: results[i].score - 0.0001 });
-    }
-  }
   return results.slice(0, topK);
 }
 
