@@ -31,7 +31,7 @@ async function buildSearchEmbeddings({ embedText, embedImage, apiKey, manifest, 
 }
 
 const _STOPS = new Set('the and that this with from have are was were for not they what been will when your like just also about into more some very then there here these those would could other than show where which does scene moment visual first after before during being make made'.split(' '));
-function _stem(w) { return w.length > 6 ? w.slice(0, 5) : w; } // crude prefix stem
+function _stem(w) { return w.length > 5 ? w.slice(0, 4) : w; } // crude prefix stem
 function _vid(embs) { for (const e of embs) if (e.framePath) { const m = e.framePath.match(/videos[/\\]([^/\\]+)/); if (m) return m[1]; } return null; }
 
 function rankAndMerge({ queryVec, query, videoId, embeddings, lexicalMatches, topK }) {
